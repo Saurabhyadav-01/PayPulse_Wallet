@@ -1,5 +1,12 @@
 
-
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
 
 spring:
   datasource:
@@ -19,7 +26,11 @@ spring:
 
 #  config:
 #    import: "optional:file:.env[.properties]"
-
+  flyway:
+    enabled: false
+    location: classpath:db/migrations
+#    baseline-on-migrate: When existing working db me flyway lagate h toh flyway ussi exact time se capture karna start karega
+#    baseline-version: just for naming the migration in versions
   jpa:
     hibernate:
       ddl-auto: update
