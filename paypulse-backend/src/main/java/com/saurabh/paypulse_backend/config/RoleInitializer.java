@@ -29,6 +29,7 @@ public class RoleInitializer implements CommandLineRunner {
             // roleRepository used to communicate with role table
             roleRepository.save(role);
             }
+
         }
     }
 }
