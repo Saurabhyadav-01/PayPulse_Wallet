@@ -11,6 +11,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
+import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
@@ -20,7 +21,7 @@ import java.util.UUID;
 @NoArgsConstructor
 
 @Entity
-@Table( name = "accounts")
+
 public class Account {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -35,6 +36,12 @@ public class Account {
     @Column(nullable = false)
     private String passwordHash;
 
+    @Column(nullable = false, length = 100)
+    private String displayName;
+
+    @Column(nullable = false)
+    private boolean emailVerified = false;
+
     @Column(unique = true, nullable = false)
     private String handle;
 
@@ -46,7 +53,7 @@ public class Account {
             name = "account_roles",
             joinColumns = @JoinColumn(name = "account_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id"))
-    private Set<Role> roleNames;
+    private Set<Role> roleNames = new HashSet<>();
 
     @CreationTimestamp
     private Instant createdAt;
