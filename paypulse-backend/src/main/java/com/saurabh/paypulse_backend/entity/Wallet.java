@@ -7,6 +7,7 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.annotations.Check;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -14,6 +15,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "wallets")
+@Check(constraints = "balance >= 0")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -32,6 +34,8 @@ public class Wallet {
 
     @Column(nullable = false, length = 3)
     private String currency = "INR";
+
+
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

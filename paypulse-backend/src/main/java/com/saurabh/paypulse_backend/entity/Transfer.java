@@ -34,7 +34,7 @@ public class Transfer {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Setter(AccessLevel.NONE)
+
     @Column(nullable = false, unique = true,
             updatable = false, length = 40)
     private String transactionId;
@@ -60,6 +60,10 @@ public class Transfer {
 
     @Column(length = 255)
     private String description;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "journal_id", unique = true)
+    private Journal journal;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

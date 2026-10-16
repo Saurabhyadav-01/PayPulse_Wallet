@@ -44,6 +44,14 @@ public class Funding {
     @Column(nullable = false, length = 3)
     private String currency = "INR";
 
+    @Column(nullable = false, unique = true,
+            updatable = false, length = 40)
+    private String transactionId;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "journal_id", unique = true)
+    private Journal journal;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private FundingStatus status = FundingStatus.PENDING;
