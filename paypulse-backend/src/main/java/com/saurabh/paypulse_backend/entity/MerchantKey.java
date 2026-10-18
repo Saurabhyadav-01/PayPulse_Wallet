@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
+import com.saurabh.paypulse_backend.enums.MerchantKeyScope;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -24,6 +25,10 @@ public class MerchantKey {
     @JoinColumn(name = "merchant_id", nullable = false)
     private Merchant merchant;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private MerchantKeyScope scope = MerchantKeyScope.READ_ONLY;
+
     @Column(nullable = false, unique = true)
     private String keyHash;
 
@@ -40,4 +45,6 @@ public class MerchantKey {
     private Instant expiresAt;
 
     private Instant revokedAt;
+
+
 }
