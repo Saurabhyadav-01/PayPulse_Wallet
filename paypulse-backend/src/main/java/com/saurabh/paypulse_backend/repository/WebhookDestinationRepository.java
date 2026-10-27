@@ -1,4 +1,5 @@
 package com.saurabh.paypulse_backend.repository;
+import java.util.*;
 
 import com.saurabh.paypulse_backend.entity.WebhookDestination;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -13,4 +14,6 @@ public interface WebhookDestinationRepository extends JpaRepository<WebhookDesti
     List<WebhookDestination> findByMerchantIdAndActiveTrue (UUID uuid);
 
 
+
+    Optional<WebhookDestination> findByMerchant_IdAndActiveTrue(UUID merchantId);
 }
