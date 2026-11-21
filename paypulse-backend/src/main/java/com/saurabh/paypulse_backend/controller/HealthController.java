@@ -14,16 +14,16 @@ import java.util.Map;
 // FOR CUSTOM HEALTH CHECK OF BACKEND...
 public class HealthController {
 
-    @GetMapping("ping")
-    public ResponseEntity<Map<String,String>> health(){
-        return ResponseEntity.ok(
-                Map.of(
-                        "services" , "paypulse-backend",
-                        "status" , "UP"
-                )
-        );
+   // @GetMapping("ping")
+    //public ResponseEntity<Map<String,String>> health(){
+        //return ResponseEntity.ok(
+             //   Map.of(
+                  //      "services" , "paypulse-backend",
+                       // "status" , "UP"
+              //  )
+        // );
 
-    }
+//    }
 
 
 }

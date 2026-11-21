@@ -36,3 +36,4 @@ public class AccountController {
         return service.rename(UUID.fromString(user.getName()), request.displayName());
     }
 }
+// working good
